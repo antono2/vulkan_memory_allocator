@@ -4,7 +4,7 @@
   "ci_sdk": "1.4.309.0",
   "ci_runtime": "v1.2",
   "modules": {
-    "vulkan": "v3.2.2",
+    "vulkan": "v3.4.0",
     "memory": "v1.5.0"
   },
   "build_tools": [
