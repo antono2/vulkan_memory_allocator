@@ -1,3 +1,4 @@
+// Write bytes into mapped Vulkan memory in the buffer suballocation example.
 module main
 
 // Keep this helper for older V3 compilers affected by vlang/v#31481.

@@ -94,7 +94,11 @@ fn resolve(root string, profile string) !map[string]string {
 }
 
 fn revision(checkout string, ref string) !string {
-	return os.execute_opt('git -C ${os.quoted_path(checkout)} rev-parse --verify ${os.quoted_path(ref)}')!.output.trim_space()
+	result := os.exec(['git', '-C', checkout, 'rev-parse', '--verify', '--end-of-options', ref])
+	if result.exit_code != 0 {
+		return error('Cannot resolve ${ref} in ${checkout}: ${result.output.trim_space()}')
+	}
+	return result.output.trim_space()
 }
 
 fn verify_modules(outputs map[string]string, modules string) ! {
