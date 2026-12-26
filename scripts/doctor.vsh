@@ -65,15 +65,15 @@ fn run_probe(executable string, args []string, timeout time.Duration) ProbeResul
 	child.set_redirect_stdio()
 	child.run()
 	defer { child.close() }
-	mut stdout := strings.new_builder(256)
-	mut stderr := strings.new_builder(256)
+	mut standard_output := strings.new_builder(256)
+	mut error_output := strings.new_builder(256)
 	timer := time.new_stopwatch()
 	for {
 		live := child.is_alive()
 		out := child.stdout_read()
 		err := child.stderr_read()
-		stdout.write_string(out)
-		stderr.write_string(err)
+		standard_output.write_string(out)
+		error_output.write_string(err)
 		if !live && out == '' && err == '' {
 			child.wait()
 			break
@@ -93,7 +93,7 @@ fn run_probe(executable string, args []string, timeout time.Duration) ProbeResul
 			time.sleep(probe_interval)
 		}
 	}
-	detail := (stdout.str() + stderr.str()).replace('\r\n', '\n').trim_space()
+	detail := (standard_output.str() + error_output.str()).replace('\r\n', '\n').trim_space()
 	return ProbeResult{
 		ok:     child.code == 0
 		detail: if detail == '' { child.err } else { detail }
@@ -256,20 +256,20 @@ fn diagnose(root string, options Options, probes Probes) Report {
 		}
 	}
 	if options.runtime && needs_vulkan {
-		mut executable := probes.find('vulkaninfo')
-		if executable == '' && options.sdk != '' {
+		mut vulkaninfo := probes.find('vulkaninfo')
+		if vulkaninfo == '' && options.sdk != '' {
 			$if windows {
-				executable = probes.find(os.join_path(options.sdk, 'Bin', 'vulkaninfo.exe'))
+				vulkaninfo = probes.find(os.join_path(options.sdk, 'Bin', 'vulkaninfo.exe'))
 			} $else {
-				executable = probes.find(os.join_path(options.sdk, 'bin', 'vulkaninfo'))
+				vulkaninfo = probes.find(os.join_path(options.sdk, 'bin', 'vulkaninfo'))
 			}
 		}
-		result := if executable == '' {
+		result := if vulkaninfo == '' {
 			ProbeResult{
 				detail: 'vulkaninfo is unavailable'
 			}
 		} else {
-			probes.run(executable, ['--summary'], runtime_timeout)
+			probes.run(vulkaninfo, ['--summary'], runtime_timeout)
 		}
 		checks << make_check('Vulkan devices', result.ok, result.detail,
 			'Install Vulkan runtime tools and a compatible graphics driver; rerun --runtime.', true)
