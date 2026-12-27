@@ -43,6 +43,7 @@ VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation \
   "$compiler" run examples/buffer_suballocation
 ```
 
-Use the pinned current compiler and add `-new-compiler` for the strict V3 run.
+Use `-new-compiler` only when reproducing the historical strict V3 check with
+V commit `efae23e`.
 To select a specific driver, set `VK_DRIVER_FILES` to an installed ICD manifest
 on the current host. Otherwise the Vulkan loader selects the available driver.
