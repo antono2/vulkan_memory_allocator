@@ -9,6 +9,7 @@ allocations and suballocating shared `VkDeviceMemory` blocks.
 Despite the repository name, this is not a binding to AMD's Vulkan Memory
 Allocator. It is a compact V-native allocator intended to remain understandable
 enough for examples while avoiding one Vulkan allocation per resource.
+Start with [setup](#install), then run the [buffer suballocation example](examples/buffer_suballocation) to exercise staging uploads.
 
 ## How it fits together
 
