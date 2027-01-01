@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.7.1
+
+- Align setup and module metadata on Vulkan bindings v3.4.0 and keep setup
+  on the declared memory v1.5.0 dependency.
+- Preserve mapped-byte writes in the buffer suballocation example across V
+  compiler versions and cover them with a regression test.
+- Correct the extension-property query for current V pointer checking.
+- Use V for setup validation and compatibility diagnostics.
+
 ## 2.7.0 - 2026-10-14
 
 - Pin `antono2.memory` v1.5.0 and extend the buffer example with bounded,
